@@ -5,7 +5,7 @@
 ## Every change is programmatically tested
 
 Write or update a test, then run it. `php artisan test --compact` for the
-suite, `--filter=Name` while iterating. Pest 4, feature tests by default.
+suite, `--filter=Name` while iterating. Pest 5, feature tests by default.
 
 Full gate before finishing (this is what CI runs via `composer ci:check`):
 
@@ -22,7 +22,7 @@ composer test          # pint --test, phpstan, artisan test
 
 ## There is no client-side test harness
 
-No Vitest, and Pest 4 browser testing would need Playwright installed — a
+No Vitest, and Pest 5 browser testing would need Playwright installed — a
 dependency change. So Vue behaviour is **not** covered by automated tests.
 
 Two consequences:

@@ -8,7 +8,8 @@ name: prompt-queue
 
 services:
     appserver:
-        type: php:8.3
+        # Lando 3.26 supports PHP up to 8.5. The image and CI run 8.6.
+        type: php:8.5
         # Apache runs inside this container. `via: nginx` spawns a separate
         # nginx sidecar that reaches PHP over the `fpm` network alias, and on
         # Docker 29 that sidecar does not get attached to the project network
@@ -28,7 +29,7 @@ services:
         # `php artisan wayfinder:generate` during the build, so a separate
         # node service could not run it.
         build_as_root:
-            - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+            - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
             - apt-get install -y nodejs
 
         build:

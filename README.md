@@ -66,7 +66,7 @@ reverse-proxy notes: [docs/self-hosting.md](docs/self-hosting.md).
 
 ## Stack
 
-Laravel 13 on PHP 8.3, Inertia v3 with Vue 3, Tailwind v4, shadcn-vue on
+Laravel 13 on PHP 8.6, Inertia v3 with Vue 3, Tailwind v4, shadcn-vue on
 reka-ui, Laravel Fortify for auth, Socialite for single sign-on, Wayfinder for
-typed routes, Pest 4 for tests. The production image is FrankenPHP — one
+typed routes, Pest 5 for tests. The production image is FrankenPHP — one
 process, no nginx or php-fpm.

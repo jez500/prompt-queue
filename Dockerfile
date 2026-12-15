@@ -7,7 +7,10 @@
 # shells out to `php artisan wayfinder:generate` to emit resources/js/routes
 # and resources/js/actions before Vite bundles them.
 
-ARG FRANKENPHP_VERSION=1-php8.3-alpine
+# The php8.6 images ship without mbstring, which php8.3 to php8.5 included.
+# The Symfony polyfill does not define mb_strimwidth(), and Str::limit() calls
+# it, so both stages that run PHP install the extension explicitly.
+ARG FRANKENPHP_VERSION=1-php8.6-alpine
 
 # --------------------------------------------------------------------------
 # Stage 1 — PHP dependencies
@@ -34,7 +37,8 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative
 # --------------------------------------------------------------------------
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION} AS assets
 
-RUN apk add --no-cache nodejs npm
+RUN apk add --no-cache nodejs npm \
+    && install-php-extensions mbstring
 
 WORKDIR /app
 
@@ -58,7 +62,7 @@ FROM dunglas/frankenphp:${FRANKENPHP_VERSION} AS runtime
 
 # su-exec drops privileges in the entrypoint once volume ownership is fixed.
 RUN apk add --no-cache su-exec \
-    && install-php-extensions opcache \
+    && install-php-extensions mbstring opcache \
     && addgroup -g 1000 -S app \
     && adduser -u 1000 -S -G app app
 

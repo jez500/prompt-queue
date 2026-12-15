@@ -1,6 +1,7 @@
 # Local development
 
-Requires PHP 8.3, Composer and Node 22.
+Requires PHP 8.4 or newer, Composer and Node 22 or newer. The image and CI run
+PHP 8.6 and Node 24.
 
 ```bash
 git clone https://github.com/jez500/prompt-queue.git

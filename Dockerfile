@@ -10,7 +10,8 @@
 # The php8.6 images ship without mbstring, which php8.3 to php8.5 included.
 # The Symfony polyfill does not define mb_strimwidth(), and Str::limit() calls
 # it, so both stages that run PHP install the extension explicitly.
-ARG FRANKENPHP_VERSION=1-php8.6-alpine
+# Pin the PHP patch release. 8.6.1 fixes the 17 December 2026 security release.
+ARG FRANKENPHP_VERSION=1-php8.6.1-alpine
 
 # --------------------------------------------------------------------------
 # Stage 1 — PHP dependencies
